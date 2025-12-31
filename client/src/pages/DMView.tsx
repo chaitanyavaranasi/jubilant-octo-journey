@@ -1,6 +1,7 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { InitiativeTracker } from '../components/dm/InitiativeTracker';
 import { MonsterManager } from '../components/dm/MonsterManager';
+import { CampaignGenerator } from '../components/dm/CampaignGenerator';
 import { DiceRoller } from '../components/shared/DiceRoller';
 import { Chat } from '../components/shared/Chat';
 import { Notes } from '../components/shared/Notes';
@@ -13,6 +14,7 @@ interface DMViewProps {
 
 export const DMView: React.FC<DMViewProps> = ({ username, userId }) => {
   const { campaign, connected } = useCampaign();
+  const [activeTab, setActiveTab] = useState<'campaign' | 'generator'>('campaign');
 
   return (
     <div style={styles.container}>
@@ -24,18 +26,45 @@ export const DMView: React.FC<DMViewProps> = ({ username, userId }) => {
         </div>
       </div>
 
-      <div style={styles.content}>
-        <div style={styles.leftColumn}>
-          <InitiativeTracker />
-          <MonsterManager />
-        </div>
-
-        <div style={styles.rightColumn}>
-          <DiceRoller username={username} />
-          <Notes />
-          <Chat username={username} userId={userId} />
-        </div>
+      <div style={styles.tabs}>
+        <button
+          onClick={() => setActiveTab('campaign')}
+          style={{
+            ...styles.tab,
+            ...(activeTab === 'campaign' ? styles.activeTab : {})
+          }}
+        >
+          Campaign Management
+        </button>
+        <button
+          onClick={() => setActiveTab('generator')}
+          style={{
+            ...styles.tab,
+            ...(activeTab === 'generator' ? styles.activeTab : {})
+          }}
+        >
+          ✨ AI Campaign Generator
+        </button>
       </div>
+
+      {activeTab === 'campaign' ? (
+        <div style={styles.content}>
+          <div style={styles.leftColumn}>
+            <InitiativeTracker />
+            <MonsterManager />
+          </div>
+
+          <div style={styles.rightColumn}>
+            <DiceRoller username={username} />
+            <Notes />
+            <Chat username={username} userId={userId} />
+          </div>
+        </div>
+      ) : (
+        <div style={styles.generatorContent}>
+          <CampaignGenerator />
+        </div>
+      )}
     </div>
   );
 };
@@ -51,7 +80,7 @@ const styles: Record<string, React.CSSProperties> = {
     display: 'flex',
     justifyContent: 'space-between',
     alignItems: 'center',
-    marginBottom: '30px',
+    marginBottom: '20px',
     padding: '20px',
     background: '#2a2a2a',
     borderRadius: '8px'
@@ -71,6 +100,25 @@ const styles: Record<string, React.CSSProperties> = {
     height: '12px',
     borderRadius: '50%'
   },
+  tabs: {
+    display: 'flex',
+    gap: '10px',
+    marginBottom: '20px'
+  },
+  tab: {
+    padding: '12px 24px',
+    background: '#2a2a2a',
+    border: 'none',
+    borderRadius: '8px 8px 0 0',
+    color: '#aaa',
+    fontSize: '16px',
+    cursor: 'pointer',
+    transition: 'all 0.2s'
+  },
+  activeTab: {
+    background: '#4CAF50',
+    color: '#fff'
+  },
   content: {
     display: 'grid',
     gridTemplateColumns: '1fr 1fr',
@@ -83,5 +131,9 @@ const styles: Record<string, React.CSSProperties> = {
   rightColumn: {
     display: 'flex',
     flexDirection: 'column'
+  },
+  generatorContent: {
+    maxWidth: '1200px',
+    margin: '0 auto'
   }
 };

@@ -1,6 +1,13 @@
 # 🎲 D&D Campaign Manager
 
-A real-time, multiplayer D&D campaign manager built with React, TypeScript, Node.js, and Socket.io. Perfect for running live D&D sessions with separate interfaces for Dungeon Masters and Players.
+A real-time, multiplayer D&D campaign manager built with React, TypeScript, Node.js, PostgreSQL, and Socket.io. Features persistent data storage and AI-powered campaign generation. Perfect for running live D&D sessions with separate interfaces for Dungeon Masters and Players.
+
+## 🆕 New Features
+
+- **PostgreSQL Database**: Persistent storage for all campaign data
+- **AI Campaign Generator**: Generate campaigns, NPCs, encounters, and more using AI
+- **Unit Tests**: Comprehensive test coverage for backend and frontend
+- **Database Migrations**: Easy database setup and version control
 
 ## ✨ Features
 
@@ -12,6 +19,13 @@ A real-time, multiplayer D&D campaign manager built with React, TypeScript, Node
 - **Real-time Dice Rolling**: See all player rolls instantly
 - **Campaign Notes**: Organize notes with categories
 - **Party Chat**: Communicate with all players in real-time
+- **🆕 AI Campaign Generator**:
+  - Generate full campaigns from a theme or description
+  - Create detailed NPCs with personalities, motivations, and secrets
+  - Generate balanced encounters with unique twists
+  - Create interesting locations and story hooks
+  - Design custom monsters with abilities and lore
+  - Quick theme ideas to get started instantly
 
 ### For Players
 - **Character Sheets**: Create and manage multiple characters
@@ -28,14 +42,18 @@ A real-time, multiplayer D&D campaign manager built with React, TypeScript, Node
 - **Persistent Sessions**: Your session is saved locally and persists across page refreshes
 - **Campaign Sharing**: Simple campaign ID system for easy multiplayer setup
 - **Responsive Design**: Clean, modern dark-themed interface
+- **🆕 Database Persistence**: All campaigns, characters, monsters, and notes saved to PostgreSQL
+- **🆕 Full Test Coverage**: Unit tests for all major features
 
 ## 🚀 Getting Started
 
 ### Prerequisites
 - Node.js (v18 or higher)
 - npm or yarn
+- **PostgreSQL 12+** (for database persistence)
+- **OpenAI API Key** (optional, for AI campaign generation)
 
-### Installation
+### Quick Start
 
 1. **Clone the repository**
    ```bash
@@ -43,25 +61,33 @@ A real-time, multiplayer D&D campaign manager built with React, TypeScript, Node
    cd jubilant-octo-journey
    ```
 
-2. **Install dependencies**
+2. **Set up PostgreSQL**
+   ```bash
+   # Create database
+   psql postgres
+   CREATE DATABASE dnd_campaign_manager;
+   \q
+   ```
+
+3. **Configure environment**
+   ```bash
+   cd server
+   cp .env.example .env
+   # Edit .env with your database credentials and API keys
+   ```
+
+4. **Install dependencies**
    ```bash
    npm run install:all
    ```
-   This will install dependencies for both the client and server.
 
-   Alternatively, install them separately:
+5. **Run database migrations**
    ```bash
-   # Install root dependencies
-   npm install
-
-   # Install client dependencies
-   cd client
-   npm install
-
-   # Install server dependencies
-   cd ../server
-   npm install
+   cd server
+   npm run migrate
    ```
+
+For detailed setup instructions including AI features and troubleshooting, see [SETUP.md](SETUP.md).
 
 ### Running the Application
 
@@ -86,6 +112,22 @@ npm run server
 **Terminal 2 - Client:**
 ```bash
 npm run client
+```
+
+### Running Tests
+
+**Backend tests:**
+```bash
+cd server
+npm test
+```
+
+**Frontend tests:**
+```bash
+cd client
+npm test                # Run tests
+npm run test:ui         # Interactive UI
+npm run test:coverage   # With coverage report
 ```
 
 ### Building for Production
@@ -171,7 +213,9 @@ All rolls are broadcast to everyone in the campaign.
 ### Backend (Server)
 - **Framework**: Express.js
 - **Real-time**: Socket.io
-- **Storage**: In-memory (can be replaced with database)
+- **Database**: PostgreSQL with pg driver
+- **AI Integration**: OpenAI GPT-4
+- **Testing**: Jest
 
 ### Frontend (Client)
 - **Framework**: React 18 with TypeScript
@@ -179,6 +223,7 @@ All rolls are broadcast to everyone in the campaign.
 - **Routing**: React Router
 - **State Management**: React Context API
 - **Styling**: Inline styles (easily customizable)
+- **Testing**: Vitest + React Testing Library
 
 ### Real-time Events
 
@@ -199,20 +244,30 @@ jubilant-octo-journey/
 ├── client/                 # React frontend
 │   ├── src/
 │   │   ├── components/    # React components
-│   │   │   ├── dm/        # DM-specific components
-│   │   │   ├── player/    # Player-specific components
-│   │   │   └── shared/    # Shared components
-│   │   ├── contexts/      # React contexts
-│   │   ├── pages/         # Page components
-│   │   ├── types/         # TypeScript type definitions
-│   │   ├── utils/         # Utility functions
-│   │   ├── App.tsx        # Main app component
-│   │   └── main.tsx       # Entry point
+│   │   │   ├── dm/        # DM-specific (InitiativeTracker, MonsterManager, CampaignGenerator)
+│   │   │   ├── player/    # Player-specific (CharacterSheet)
+│   │   │   └── shared/    # Shared (DiceRoller, Chat, Notes)
+│   │   ├── contexts/      # React contexts (CampaignContext)
+│   │   ├── pages/         # Pages (DMView, PlayerView)
+│   │   ├── tests/         # Frontend tests
+│   │   ├── types/         # TypeScript definitions
+│   │   ├── utils/         # Utilities (dice rolling, etc.)
+│   │   └── App.tsx        # Main app
 │   └── package.json
 ├── server/                # Node.js backend
-│   ├── index.js           # Server entry point
+│   ├── db/                # Database layer
+│   │   ├── connection.js  # PostgreSQL connection
+│   │   ├── models.js      # Database models
+│   │   └── migrate.js     # Migration script
+│   ├── routes/            # API routes
+│   │   └── campaign-generator.js
+│   ├── services/          # Business logic
+│   │   └── llm.js         # AI/LLM integration
+│   ├── tests/             # Backend tests
+│   ├── index-db.js        # Server with database
 │   └── package.json
-└── package.json           # Root package.json
+├── SETUP.md               # Detailed setup guide
+└── README.md
 ```
 
 ## 🔧 Configuration
