@@ -3,6 +3,8 @@ import { CharacterSheet } from '../components/player/CharacterSheet';
 import { DiceRoller } from '../components/shared/DiceRoller';
 import { Chat } from '../components/shared/Chat';
 import { Notes } from '../components/shared/Notes';
+import { ActionTracker } from '../components/shared/ActionTracker';
+import { CampaignAdaptation } from '../components/dm/CampaignAdaptation';
 import { useCampaign } from '../contexts/CampaignContext';
 
 interface PlayerViewProps {
@@ -32,6 +34,7 @@ export const PlayerView: React.FC<PlayerViewProps> = ({ username, userId }) => {
       <div style={styles.content}>
         <div style={styles.leftColumn}>
           <CharacterSheet userId={userId} />
+          <ActionTracker username={username} campaignId={campaign?.id || ''} />
           <DiceRoller username={username} />
         </div>
 
@@ -40,6 +43,8 @@ export const PlayerView: React.FC<PlayerViewProps> = ({ username, userId }) => {
           <Chat username={username} userId={userId} />
         </div>
       </div>
+      {/* AI Campaign Adaptation Panel (floats on top) */}
+      <CampaignAdaptation />
     </div>
   );
 };

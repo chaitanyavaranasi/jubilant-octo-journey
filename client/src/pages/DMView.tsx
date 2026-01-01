@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { InitiativeTracker } from '../components/dm/InitiativeTracker';
 import { MonsterManager } from '../components/dm/MonsterManager';
 import { CampaignGenerator } from '../components/dm/CampaignGenerator';
+import { CampaignAdaptation } from '../components/dm/CampaignAdaptation';
 import { DiceRoller } from '../components/shared/DiceRoller';
 import { Chat } from '../components/shared/Chat';
 import { Notes } from '../components/shared/Notes';
@@ -48,18 +49,22 @@ export const DMView: React.FC<DMViewProps> = ({ username, userId }) => {
       </div>
 
       {activeTab === 'campaign' ? (
-        <div style={styles.content}>
-          <div style={styles.leftColumn}>
-            <InitiativeTracker />
-            <MonsterManager />
-          </div>
+        <>
+          <div style={styles.content}>
+            <div style={styles.leftColumn}>
+              <InitiativeTracker />
+              <MonsterManager />
+            </div>
 
-          <div style={styles.rightColumn}>
-            <DiceRoller username={username} />
-            <Notes />
-            <Chat username={username} userId={userId} />
+            <div style={styles.rightColumn}>
+              <DiceRoller username={username} />
+              <Notes />
+              <Chat username={username} userId={userId} />
+            </div>
           </div>
-        </div>
+          {/* AI Campaign Adaptation Panel (floats on top) */}
+          <CampaignAdaptation />
+        </>
       ) : (
         <div style={styles.generatorContent}>
           <CampaignGenerator />

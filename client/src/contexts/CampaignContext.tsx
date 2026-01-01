@@ -24,6 +24,7 @@ interface CampaignContextType {
   addNote: (note: Partial<Note>) => void;
   updateNote: (noteId: string, updates: Partial<Note>) => void;
   deleteNote: (noteId: string) => void;
+  submitPlayerAction: (action: string, actor: string) => void;
 }
 
 const CampaignContext = createContext<CampaignContextType | undefined>(undefined);
@@ -216,6 +217,10 @@ export const CampaignProvider: React.FC<{ children: React.ReactNode }> = ({ chil
     socket?.emit('delete_note', { campaignId, noteId });
   };
 
+  const submitPlayerAction = (action: string, actor: string) => {
+    socket?.emit('player_action', { campaignId, action, actor });
+  };
+
   return (
     <CampaignContext.Provider value={{
       socket,
@@ -238,7 +243,8 @@ export const CampaignProvider: React.FC<{ children: React.ReactNode }> = ({ chil
       sendMessage,
       addNote,
       updateNote,
-      deleteNote
+      deleteNote,
+      submitPlayerAction
     }}>
       {children}
     </CampaignContext.Provider>
